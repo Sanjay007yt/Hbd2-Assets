@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowLeft, ArrowRight, Music2, Volume2, VolumeX } from 'lucide-react';
 import { letterPages, type LetterPage } from '@/data/letter';
+import birthdayPhoto from '@assets/0_1000336427_1787046156456.png';
 
 type Phase = 'gift' | 'opening' | 'book';
 
@@ -47,7 +48,7 @@ function BookPage({ page, index, currentPage, dragX, isDragging, finalLineVisibl
     transform = `rotateY(${-180 + dragX * 180}deg)`;
   }
   const pageStyle = {
-    zIndex: letterPages.length - index,
+    zIndex: letterPages.length + 1 - index,
     transform,
   } as CSSProperties;
 
@@ -88,6 +89,61 @@ function BookPage({ page, index, currentPage, dragX, isDragging, finalLineVisibl
   );
 }
 
+function CelebrationPage({ currentPage, dragX, isDragging }: {
+  currentPage: number;
+  dragX: number;
+  isDragging: boolean;
+}) {
+  const celebrationIndex = letterPages.length;
+  const isFlipped = celebrationIndex < currentPage;
+  const isActive = celebrationIndex === currentPage || (celebrationIndex === currentPage - 1 && dragX > 0);
+  let transform = isFlipped ? 'rotateY(-180deg)' : 'rotateY(0deg)';
+  if (isDragging && celebrationIndex === currentPage && dragX < 0) {
+    transform = `rotateY(${dragX * 180}deg)`;
+  }
+  if (isDragging && celebrationIndex === currentPage - 1 && dragX > 0) {
+    transform = `rotateY(${-180 + dragX * 180}deg)`;
+  }
+
+  return (
+    <article
+      className={`book-page celebration-page ${isFlipped ? 'is-flipped' : ''} ${isActive ? 'is-active' : ''} ${isDragging ? 'is-dragging' : ''} ${currentPage === celebrationIndex ? 'page-transition' : ''}`}
+      style={{ zIndex: 1, transform } as CSSProperties}
+      aria-hidden={currentPage !== celebrationIndex}
+      data-testid="celebration-page"
+    >
+      <div className="celebration-content">
+        <div className="celebration-sparkles" aria-hidden="true">
+          <span>✦</span>
+          <span>·</span>
+          <span>✧</span>
+          <span>·</span>
+          <span>✦</span>
+        </div>
+        <p className="celebration-eyebrow">A new chapter begins</p>
+        <h1 className="celebration-title">
+          <span>Happy</span>
+          <em>Birthday</em>
+        </h1>
+        <p className="celebration-name">My Ammu Kutty</p>
+        <div className="celebration-photo-frame">
+          <div className="celebration-photo-halo" aria-hidden="true" />
+          <img src={birthdayPhoto} alt="A cherished birthday memory of Ammu Kutty" />
+          <span className="celebration-photo-caption">A memory I’ll keep choosing</span>
+        </div>
+        <p className="celebration-note">Today is yours. Every beautiful thing in it is brighter because you are here.</p>
+        <div className="celebration-signoff">
+          <span>With love, always</span>
+          <span className="celebration-heart" aria-hidden="true">♡</span>
+        </div>
+      </div>
+      <div className="celebration-confetti" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, index) => <i key={index} style={{ '--i': index } as CSSProperties} />)}
+      </div>
+    </article>
+  );
+}
+
 export default function LoveLetterExperience() {
   const reducedMotion = useReducedMotion();
   const [phase, setPhase] = useState<Phase>('gift');
@@ -97,9 +153,7 @@ export default function LoveLetterExperience() {
   const [isAnimating, setIsAnimating] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [finalLineVisible, setFinalLineVisible] = useState(false);
-  const [finalReveal, setFinalReveal] = useState(false);
   const giftTimer = useRef<number | null>(null);
-  const finalTimer = useRef<number | null>(null);
   const animationTimer = useRef<number | null>(null);
   const dragStartX = useRef(0);
   const audioContext = useRef<AudioContext | null>(null);
@@ -154,7 +208,6 @@ export default function LoveLetterExperience() {
 
   useEffect(() => () => {
     if (giftTimer.current) window.clearTimeout(giftTimer.current);
-    if (finalTimer.current) window.clearTimeout(finalTimer.current);
     if (animationTimer.current) window.clearTimeout(animationTimer.current);
     musicGain.current?.disconnect();
     audioContext.current?.close();
@@ -170,11 +223,10 @@ export default function LoveLetterExperience() {
   const navigate = useCallback((direction: 'next' | 'previous') => {
     if (phase !== 'book' || isAnimating) return;
     const nextPage = direction === 'next' ? currentPage + 1 : currentPage - 1;
-    if (nextPage < 0 || nextPage >= letterPages.length) return;
+    if (nextPage < 0 || nextPage > letterPages.length) return;
     setCurrentPage(nextPage);
     setDragX(0);
     setIsDragging(false);
-    setFinalReveal(false);
     setFinalLineVisible(false);
     setIsAnimating(true);
     playTurnSound();
@@ -199,16 +251,15 @@ export default function LoveLetterExperience() {
 
   useEffect(() => {
     if (phase !== 'book' || currentPage !== letterPages.length - 1) {
-      setFinalReveal(false);
+      setFinalLineVisible(false);
       return;
     }
     setFinalLineVisible(false);
-    finalTimer.current = window.setTimeout(() => {
+    const finalTimer = window.setTimeout(() => {
       setFinalLineVisible(true);
-      finalTimer.current = window.setTimeout(() => setFinalReveal(true), reducedMotion ? 300 : 1500);
     }, reducedMotion ? 120 : 850);
     return () => {
-      if (finalTimer.current) window.clearTimeout(finalTimer.current);
+      window.clearTimeout(finalTimer);
     };
   }, [currentPage, phase, reducedMotion]);
 
@@ -300,7 +351,7 @@ export default function LoveLetterExperience() {
         </header>
 
         <div
-          className={`book-stage ${finalReveal ? 'final-mode' : ''}`}
+          className="book-stage"
           ref={bookStageRef}
           data-page-flip-provider={PAGE_FLIP_PROVIDER}
           onPointerDown={onPointerDown}
@@ -324,13 +375,8 @@ export default function LoveLetterExperience() {
                 finalLineVisible={finalLineVisible}
               />
             ))}
+            <CelebrationPage currentPage={currentPage} dragX={dragX} isDragging={isDragging} />
           </div>
-          {finalReveal && (
-            <div className="final-reveal" aria-live="polite" data-testid="final-reveal">
-              <h2 className="final-reveal-title">Our Story Has Only Just Begun…</h2>
-              <p className="final-reveal-note">❤️ Forever &amp; Always ❤️</p>
-            </div>
-          )}
         </div>
 
         <nav className="book-controls" aria-label="Letter navigation">
@@ -338,14 +384,14 @@ export default function LoveLetterExperience() {
             <ArrowLeft size={17} strokeWidth={1.4} />
           </button>
           <div className="page-indicator" aria-live="polite" data-testid="page-indicator">
-            <strong>{String(currentPage + 1).padStart(2, '0')}</strong> / {String(letterPages.length).padStart(2, '0')}
+            <strong>{String(currentPage + 1).padStart(2, '0')}</strong> / {String(letterPages.length + 1).padStart(2, '0')}
           </div>
           <span className="book-hint">Drag · tap the page · arrow keys</span>
-          <button type="button" className="nav-button" onClick={() => navigate('next')} disabled={currentPage === letterPages.length - 1 || isAnimating} aria-label="Next page" data-testid="button-next-page">
+          <button type="button" className="nav-button" onClick={() => navigate('next')} disabled={currentPage === letterPages.length || isAnimating} aria-label="Next page" data-testid="button-next-page">
             <ArrowRight size={17} strokeWidth={1.4} />
           </button>
         </nav>
-        <div className="sr-only" data-testid="text-current-page">Reading page {currentPage + 1} of {letterPages.length}</div>
+        <div className="sr-only" data-testid="text-current-page">Reading page {currentPage + 1} of {letterPages.length + 1}</div>
         <Music2 className="sr-only" aria-hidden="true" />
       </section>
     </main>
