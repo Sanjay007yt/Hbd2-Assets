@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowLeft, ArrowRight, Music2, Volume2, VolumeX } from 'lucide-react';
 import { letterPages, type LetterPage } from '@/data/letter';
-import birthdayPhoto from '@assets/Screenshot_20260818_153038_1787047249871.jpg';
+import birthdayPhotoOne from '@assets/0_1000335625_1787047519033.jpg';
+import birthdayPhotoTwo from '@assets/2_1000336327_1787047519056.jpg';
+import birthdayPhotoThree from '@assets/5_1000336319_1787047519105.jpg';
+import birthdayPhotoFour from '@assets/3_1000336339_1787047519067.jpg';
+import birthdayPhotoFive from '@assets/1_1000336306_1787047519045.jpg';
+import birthdayPhotoSix from '@assets/4_1000336213_1787047519091.jpg';
 
 type Phase = 'gift' | 'opening' | 'book';
 
@@ -16,6 +21,14 @@ const DUST = Array.from({ length: 22 }, (_, index) => ({
 
 const PAGE_FLIP_PROVIDER = 'css-fallback';
 const YOUTUBE_VIDEO_ID = 'L8V3ylj4NUA';
+const celebrationPhotos = [
+  { src: birthdayPhotoOne, alt: 'A cherished birthday memory of Ammu Kutty' },
+  { src: birthdayPhotoTwo, alt: 'A beautiful memory shared with Ammu Kutty' },
+  { src: birthdayPhotoThree, alt: 'A favorite moment with Ammu Kutty' },
+  { src: birthdayPhotoFour, alt: 'A joyful memory with Ammu Kutty' },
+  { src: birthdayPhotoFive, alt: 'A memory I will always keep close' },
+  { src: birthdayPhotoSix, alt: 'Another beautiful chapter with Ammu Kutty' },
+];
 // Integration boundary: when the React Bits Pro package is licensed and installed,
 // this provider can be swapped without changing the letter data or navigation API.
 
@@ -96,6 +109,7 @@ function CelebrationPage({ currentPage, dragX, isDragging }: {
   isDragging: boolean;
 }) {
   const celebrationIndex = letterPages.length;
+  const [photoIndex, setPhotoIndex] = useState(0);
   const isFlipped = celebrationIndex < currentPage;
   const isActive = celebrationIndex === currentPage || (celebrationIndex === currentPage - 1 && dragX > 0);
   let transform = isFlipped ? 'rotateY(-180deg)' : 'rotateY(0deg)';
@@ -105,6 +119,17 @@ function CelebrationPage({ currentPage, dragX, isDragging }: {
   if (isDragging && celebrationIndex === currentPage - 1 && dragX > 0) {
     transform = `rotateY(${-180 + dragX * 180}deg)`;
   }
+
+  useEffect(() => {
+    if (currentPage !== celebrationIndex) {
+      setPhotoIndex(0);
+      return;
+    }
+    const slideshowTimer = window.setInterval(() => {
+      setPhotoIndex((current) => (current + 1) % celebrationPhotos.length);
+    }, 4200);
+    return () => window.clearInterval(slideshowTimer);
+  }, [currentPage, celebrationIndex]);
 
   return (
     <article
@@ -129,8 +154,23 @@ function CelebrationPage({ currentPage, dragX, isDragging }: {
         <p className="celebration-name">My Ammu Kutty</p>
         <div className="celebration-photo-frame">
           <div className="celebration-photo-halo" aria-hidden="true" />
-          <img src={birthdayPhoto} alt="A cherished birthday memory of Ammu Kutty" />
+          <div className="celebration-photo-slideshow" aria-live="polite">
+            {celebrationPhotos.map((photo, index) => (
+              <img
+                className={index === photoIndex ? 'is-visible' : ''}
+                key={photo.src}
+                src={photo.src}
+                alt={index === photoIndex ? photo.alt : ''}
+                aria-hidden={index !== photoIndex}
+              />
+            ))}
+          </div>
           <span className="celebration-photo-caption">A memory I’ll keep choosing</span>
+          <span className="celebration-photo-dots" aria-hidden="true">
+            {celebrationPhotos.map((photo, index) => (
+              <i className={index === photoIndex ? 'is-active' : ''} key={photo.src} />
+            ))}
+          </span>
         </div>
         <p className="celebration-note">Today is yours. Every beautiful thing in it is brighter because you are here.</p>
         <div className="celebration-signoff">
