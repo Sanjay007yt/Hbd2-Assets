@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Ammu Kutty — Forever & Always"
+description = "A cinematic birthday love-letter experience for Ammu Kutty. Open a gift, discover a vintage notebook, and turn through an intimate eight-page letter with touch, drag, keyboard, and gentle sound interactions."
+version = "1.0.0"
+id = "artifacts/ammu-kutty-birthday"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19264
+
+[services.development]
+run = "pnpm --filter @workspace/ammu-kutty-birthday run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ammu-kutty-birthday", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/ammu-kutty-birthday/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19264"
+BASE_PATH = "/"
