@@ -15,6 +15,7 @@ const DUST = Array.from({ length: 22 }, (_, index) => ({
 }));
 
 const PAGE_FLIP_PROVIDER = 'css-fallback';
+const YOUTUBE_VIDEO_ID = 'L8V3ylj4NUA';
 // Integration boundary: when the React Bits Pro package is licensed and installed,
 // this provider can be swapped without changing the letter data or navigation API.
 
@@ -152,42 +153,40 @@ export default function LoveLetterExperience() {
   const [isDragging, setIsDragging] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
+  const [youtubeReady, setYoutubeReady] = useState(false);
   const [finalLineVisible, setFinalLineVisible] = useState(false);
   const giftTimer = useRef<number | null>(null);
   const animationTimer = useRef<number | null>(null);
   const dragStartX = useRef(0);
   const audioContext = useRef<AudioContext | null>(null);
-  const musicGain = useRef<GainNode | null>(null);
+  const musicFrame = useRef<HTMLIFrameElement>(null);
   const bookStageRef = useRef<HTMLDivElement>(null);
 
+  const sendYoutubeCommand = useCallback((func: 'playVideo' | 'pauseVideo') => {
+    musicFrame.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func, args: [] }),
+      'https://www.youtube.com',
+    );
+  }, []);
+
   const startMusic = useCallback(() => {
-    if (audioEnabled || !window.AudioContext) return;
-    const context = new window.AudioContext();
-    const gain = context.createGain();
-    gain.gain.value = 0.018;
-    gain.connect(context.destination);
-    const low = context.createOscillator();
-    const high = context.createOscillator();
-    low.type = 'sine';
-    high.type = 'sine';
-    low.frequency.value = 196;
-    high.frequency.value = 293.66;
-    low.connect(gain);
-    high.connect(gain);
-    low.start();
-    high.start();
-    audioContext.current = context;
-    musicGain.current = gain;
+    if (audioEnabled) return;
+    if (window.AudioContext && !audioContext.current) {
+      audioContext.current = new window.AudioContext();
+    }
     setAudioEnabled(true);
   }, [audioEnabled]);
 
   const stopMusic = useCallback(() => {
-    musicGain.current?.disconnect();
+    sendYoutubeCommand('pauseVideo');
     audioContext.current?.close();
-    musicGain.current = null;
     audioContext.current = null;
     setAudioEnabled(false);
-  }, []);
+  }, [sendYoutubeCommand]);
+
+  useEffect(() => {
+    if (youtubeReady && audioEnabled) sendYoutubeCommand('playVideo');
+  }, [audioEnabled, sendYoutubeCommand, youtubeReady]);
 
   const playTurnSound = useCallback(() => {
     if (!audioEnabled || !audioContext.current) return;
@@ -209,7 +208,6 @@ export default function LoveLetterExperience() {
   useEffect(() => () => {
     if (giftTimer.current) window.clearTimeout(giftTimer.current);
     if (animationTimer.current) window.clearTimeout(animationTimer.current);
-    musicGain.current?.disconnect();
     audioContext.current?.close();
   }, []);
 
@@ -295,6 +293,14 @@ export default function LoveLetterExperience() {
 
   return (
     <main className={`experience phase-${phase}`} data-testid="birthday-experience">
+      <iframe
+        ref={musicFrame}
+        className="music-player"
+        title="Birthday music"
+        src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?enablejsapi=1&autoplay=0&controls=0&loop=1&playlist=${YOUTUBE_VIDEO_ID}&playsinline=1&rel=0`}
+        allow="autoplay; encrypted-media"
+        onLoad={() => setYoutubeReady(true)}
+      />
       <div className="dust-field" aria-hidden="true">
         {DUST.map((dust, index) => (
           <span
