@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowLeft, ArrowRight, Music2, Volume2, VolumeX } from 'lucide-react';
 import { letterPages, type LetterPage } from '@/data/letter';
-import birthdayPhoto from '@assets/0_1000336427_1787046156456.png';
+import birthdayPhoto from '@assets/Screenshot_20260818_153038_1787047249871.jpg';
 
 type Phase = 'gift' | 'opening' | 'book';
 
