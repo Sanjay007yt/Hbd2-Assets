@@ -1,0 +1,977 @@
+BUILD A PREMIUM INTERACTIVE BIRTHDAY LOVE-LETTER WEBSITE
+
+Create a complete, production-quality, mobile-first interactive birthday website for my forever person, whom I lovingly call “Ammu Kutty.”
+
+This website should NOT feel like a normal website.
+
+It should feel like a personal birthday gift that opens into a beautiful physical love-letter notebook.
+
+The experience should feel like:
+
+A birthday gift → opened by her → transforms into a beautiful book → pages are physically turned → she reads the love letter page by page → final emotional birthday reveal.
+
+The overall visual direction should be:
+
+- Classic
+- Romantic
+- Elegant
+- Premium
+- Cinematic
+- Warm
+- Emotional
+- Minimal
+- Vintage
+- Aesthetic
+- Luxury storybook
+- Handwritten love-letter inspired
+
+Avoid anything that looks cheap, childish, overly colorful, generic, or obviously AI-generated.
+
+The animations should be beautiful and sophisticated, but the love letter must always remain the main focus.
+
+---
+
+1. TECHNOLOGY REQUIREMENTS
+
+Build the project using React.
+
+Use the React Bits Pro Page Flip component as the primary notebook/page-turning experience.
+
+Component:
+
+React Bits Pro — Page Flip
+
+Registry item:
+
+"@reactbits-starter/page-flip-tw"
+
+Installation command:
+
+npx shadcn@latest add @reactbits-starter/page-flip-tw
+
+Before installing the component, ensure "components.json" has the React Bits Pro registry configured according to the official React Bits Pro installation instructions.
+
+The registry configuration must include the required Authorization header using:
+
+REACTBITS_LICENSE_KEY
+
+The project should read the license key from the environment rather than hard-coding the actual secret into source code.
+
+Use:
+
+REACTBITS_LICENSE_KEY
+
+as the environment variable name.
+
+Never expose the actual license key in client-side code, Git commits, UI, or source files.
+
+After installation, import the Page Flip component and adapt it to the project's existing design system and content.
+
+---
+
+2. REACT BITS PAGE FLIP IS REQUIRED
+
+The notebook must use the React Bits Pro Page Flip component as the primary page interaction.
+
+The user should be able to physically interact with the pages.
+
+Required interactions:
+
+- Drag a page
+- Swipe left for the next page
+- Swipe right for the previous page
+- Tap/click the right side to move forward
+- Tap/click the left side to move backward
+- Use left/right navigation buttons
+- Use keyboard arrow keys on desktop
+
+The page movement should feel like turning an actual physical book page.
+
+Do NOT use a basic horizontal slider.
+
+Do NOT simply fade between pages.
+
+Do NOT replace the Page Flip component with a generic carousel when the React Bits component is available.
+
+The Page Flip should be the central interaction of the notebook.
+
+---
+
+3. FALLBACK
+
+If the React Bits Pro component cannot initialize because the license or registry configuration is unavailable, create a graceful fallback using CSS 3D transforms.
+
+The fallback must still support:
+
+- Swipe
+- Drag
+- Previous/next navigation
+- 3D page rotation
+- Page shadows
+- Perspective
+- Mobile touch interaction
+
+However, when the React Bits Pro component is available, it must be used as the primary implementation.
+
+Never leave the website broken simply because the Pro component failed to load.
+
+---
+
+4. OPENING SCREEN — THE BIRTHDAY GIFT
+
+When the website first loads, do NOT immediately display the love letter.
+
+Create a cinematic opening screen.
+
+Background:
+
+- Deep warm black
+- Very dark burgundy
+- Subtle brown tones
+- Fine paper texture
+- Soft vignette
+- Warm cinematic lighting
+
+Add extremely subtle floating golden dust particles.
+
+In the center of the screen, display a beautiful premium birthday gift box.
+
+Gift design:
+
+- Deep burgundy box
+- Elegant satin ribbon
+- Muted gold accents
+- Soft shadow
+- Warm spotlight
+- Slight glow
+
+Place a small birthday candle on or above the gift.
+
+The candle flame should gently flicker.
+
+Under the gift:
+
+“A little something for you…”
+
+Then:
+
+“Tap the gift ❤️”
+
+The instruction should softly fade in and out.
+
+Do not make the animation flashy.
+
+---
+
+5. GIFT OPENING ANIMATION
+
+When the user taps the gift:
+
+Create a cinematic sequence.
+
+Animation sequence:
+
+1. Gift gently moves upward.
+2. Ribbon loosens.
+3. Gift lid opens.
+4. Warm golden light emerges from inside.
+5. Golden particles rise.
+6. A few subtle heart particles appear.
+7. Candle flame becomes slightly brighter.
+8. Screen receives a soft warm bloom.
+9. Gift fades away.
+10. A beautiful vintage notebook appears.
+
+The animation should take approximately 2–4 seconds.
+
+Do not make it too fast.
+
+It should feel like the opening of a special birthday present.
+
+Then transition seamlessly into the notebook.
+
+---
+
+6. NOTEBOOK APPEARANCE
+
+The notebook should look like a real physical love-letter book.
+
+Use:
+
+- Cream/ivory paper
+- Slightly aged paper texture
+- Subtle paper grain
+- Thin elegant border
+- Soft page shadows
+- Realistic page depth
+- Slightly rounded corners
+- Warm lighting
+- Muted gold details
+
+The notebook should feel like a premium handcrafted diary.
+
+Do NOT make it look like a normal white website card.
+
+On desktop, create a beautiful book-like presentation.
+
+On mobile, show one page at a time while retaining the physical-page feeling.
+
+---
+
+7. PAGE FLIP DESIGN
+
+Use the React Bits Pro Page Flip component for the actual page interaction.
+
+Style it to match the notebook.
+
+Each page should have:
+
+- Warm cream paper
+- Subtle texture
+- Elegant border
+- Realistic shadow
+- Slight imperfections
+- Premium typography
+- Minimal decoration
+
+During the page flip:
+
+- The page should bend naturally.
+- Perspective should change.
+- Page depth should be visible.
+- The underside should feel like real paper.
+- Shadows should move with the page.
+- The next page should gradually appear.
+- The animation should be smooth and physical.
+
+The user should feel:
+
+“I am actually turning the pages of a love letter.”
+
+---
+
+8. NAVIGATION
+
+Add minimal navigation controls.
+
+Right:
+
+→
+
+Left:
+
+←
+
+Also show a small page indicator:
+
+01 / 08
+
+The navigation UI should be subtle.
+
+It should never compete with the letter.
+
+On mobile, prioritize:
+
+- Swipe
+- Drag
+- Touch
+
+On desktop, support:
+
+- Mouse drag
+- Click
+- Keyboard arrows
+
+---
+
+9. PAGE INTRODUCTION
+
+Every page should animate its content subtly when it becomes active.
+
+Possible effects:
+
+- Soft fade
+- Gentle upward movement
+- Very subtle handwriting reveal
+- Tiny decorative sparkle
+
+Do NOT type every letter one by one if it makes reading slow.
+
+The user should be able to comfortably read the content.
+
+---
+
+10. PAGE 1 — BIRTHDAY OPENING
+
+Heading:
+
+Happy Birthday, My Forever, My Ammu Kutty ❤️
+
+Subheading:
+
+“For the girl who became my whole world…”
+
+Body:
+
+“Today isn't just your birthday; it's the day the most beautiful soul I've ever known came into this world, and I thank God every single day that somehow, through all the paths life could have taken, it led me to you.”
+
+Add a tiny elegant candle/flower/heart decoration.
+
+Keep the page spacious and emotional.
+
+---
+
+11. PAGE 2 — HOW YOU CHANGED MY LIFE
+
+Heading:
+
+“You Changed Everything”
+
+Body:
+
+“Before you, I was only existing, but after you came into my life, I finally understood what it truly means to live, to smile, to love, and to feel complete.”
+
+Then:
+
+“You didn't just become someone I love—you became my happiness, my peace, my safe place, my home, and the person I want beside me for the rest of my life.”
+
+Visually emphasize:
+
+Happiness.
+Peace.
+Safe place.
+Home.
+
+Use subtle gold accents or handwritten underlines.
+
+---
+
+12. PAGE 3 — WHY I CHOOSE YOU
+
+Heading:
+
+“Why My Heart Chose You”
+
+Body:
+
+“I've met countless people, but you're the first and only person who made me look into the future and think, ‘I want every tomorrow with you.’”
+
+Then:
+
+“I don't love you because you're perfect; I love you because even in our imperfections, you make my life feel perfect.”
+
+Then:
+
+“I love every little thing about you, every smile, every word, every silly moment, every beautiful memory, and even the parts of yourself you may not always love, because all of them together make you the person my heart chose.”
+
+Add a subtle animated heart.
+
+---
+
+13. PAGE 4 — MY PROMISE
+
+Heading:
+
+“My Promise To You”
+
+Body:
+
+“I want to stand beside you through every sunrise and every storm, celebrate every happiness with you, hold you when life becomes difficult, wipe your tears when you're hurting, support every dream in your heart, and remind you every day how deeply you are loved.”
+
+Then:
+
+“I can't promise that life will always be easy or that we will never have difficult moments, but I can promise you this: when life gets hard, I will still choose you.”
+
+Then make this sentence the emotional focus:
+
+“I will choose us, again and again, every single time.”
+
+Give this line a subtle warm glow.
+
+---
+
+14. PAGE 5 — OUR FUTURE
+
+Heading:
+
+“Every Tomorrow With You”
+
+Body:
+
+“My dream isn't just to celebrate this birthday with you; it's to celebrate every birthday that comes after this, to grow old with you, to collect thousands of little memories, to laugh together, fight and make up, hold each other's hands through every chapter, and one day look back at everything we've built and say…”
+
+Then place this prominently:
+
+“We made it through everything together.”
+
+Give this page a slightly more cinematic feeling.
+
+---
+
+15. PAGE 6 — MY ONE WISH
+
+Heading:
+
+“If I Could Make One Wish…”
+
+Body:
+
+“If I could make one wish today, I wouldn't wish for money, success, or anything in this world—I would simply wish for a lifetime with you.”
+
+Then:
+
+“More birthdays, more mornings, more late-night conversations, more laughter, more memories, more ordinary days that become beautiful simply because we're together.”
+
+Add tiny golden stars.
+
+Make the stars gently twinkle.
+
+---
+
+16. PAGE 7 — FOREVER
+
+Heading:
+
+“Forever”
+
+Body:
+
+“No matter how much time passes, no matter how much life changes, I never want the way my heart belongs to you to change.”
+
+Then:
+
+“You are not just a part of my life; you are a part of me.”
+
+Then:
+
+“Thank you for coming into my life, for loving me, for giving my heart a place to belong, and for making my world brighter just by being in it.”
+
+Keep this page visually minimal.
+
+Use lots of breathing room.
+
+Add a subtle glowing heart behind or near the text.
+
+---
+
+17. PAGE 8 — FINAL BIRTHDAY MESSAGE
+
+This is the emotional climax of the entire website.
+
+Heading:
+
+“For You, Always.”
+
+Body:
+
+“On your special day, I want you to know that you are loved more deeply than words could ever explain, cherished more than you could ever imagine, and wanted in my life not just for today, but for every tomorrow, every season, every chapter, and every lifetime.”
+
+Then gradually reveal:
+
+Happy Birthday, My Ammu Kutty ❤️
+
+Below it:
+
+“If forever exists, I want mine with you.”
+
+Then:
+
+“Today, tomorrow, every birthday, every difficult day, every beautiful day, and every lifetime—my heart will always choose you, my hand will always reach for yours, and my love will always find its way back to you.”
+
+Finally:
+
+“I love you more than words, more than time, and more than forever. ❤️♾️”
+
+This final line should appear last.
+
+---
+
+18. FINAL PAGE ANIMATION
+
+After the final message appears:
+
+- Slowly dim the notebook surroundings.
+- Keep the final text illuminated.
+- Add very subtle golden particles.
+- Add tiny heart particles.
+- Keep a gentle candlelight effect.
+- Add a soft warm glow.
+
+Do NOT use huge fireworks.
+
+Do NOT use neon effects.
+
+Do NOT use excessive hearts.
+
+The final moment should feel intimate.
+
+After a short pause, reveal:
+
+“Our Story Has Only Just Begun…”
+
+Then:
+
+“❤️ Forever & Always ❤️”
+
+---
+
+19. MUSIC
+
+Add optional romantic instrumental background music.
+
+Do not force autoplay if browser restrictions prevent it.
+
+The music can begin after the user taps the gift.
+
+Music should feel:
+
+- Soft
+- Romantic
+- Emotional
+- Cinematic
+- Piano-based
+- Gentle
+- Non-distracting
+
+Add a small mute/unmute button.
+
+The page-turn sound should be separate from the music.
+
+Page-turn sound must only trigger after a completed page turn, not continuously while dragging.
+
+---
+
+20. TYPOGRAPHY
+
+Main body:
+
+Use a premium readable serif font such as:
+
+- Cormorant Garamond
+- Playfair Display
+- Libre Baskerville
+
+Decorative text:
+
+Use a tasteful handwritten/script font.
+
+Never use script fonts for long paragraphs.
+
+The main text must remain extremely readable on phones.
+
+Use elegant line height and generous spacing.
+
+---
+
+21. COLOR PALETTE
+
+Primary colors:
+
+- Warm ivory
+- Cream
+- Deep burgundy
+- Dark brown
+- Muted gold
+- Soft black
+
+Avoid:
+
+- Neon pink
+- Bright red
+- Extremely saturated colors
+- Excessive gradients
+- Cartoon colors
+
+The visual identity should resemble:
+
+Luxury wedding stationery + vintage diary + handwritten love letter + cinematic birthday surprise.
+
+---
+
+22. BACKGROUND ANIMATION
+
+Keep the background alive but subtle.
+
+Possible effects:
+
+- Floating golden dust
+- Tiny stars
+- Very subtle paper grain
+- Candle glow
+- Slow ambient light
+
+Do not allow background animations to distract from reading.
+
+The Page Flip must remain the hero animation.
+
+---
+
+23. MOBILE EXPERIENCE
+
+The website must be designed mobile-first.
+
+Support:
+
+- iPhone
+- Android
+- Tablets
+- Desktop
+- Laptop
+
+On mobile:
+
+- One page visible at a time
+- Touch-friendly controls
+- Swipe navigation
+- Dragging page interaction
+- No horizontal scrolling
+- No text overflow
+- Comfortable margins
+- Readable typography
+- Smooth page turning
+
+The notebook must fit naturally inside the mobile viewport.
+
+Do NOT simply scale down the desktop design.
+
+---
+
+24. DESKTOP EXPERIENCE
+
+On desktop:
+
+- Center the book
+- Give it realistic 3D depth
+- Use elegant shadows
+- Support mouse dragging
+- Support keyboard arrows
+- Keep navigation minimal
+- Add subtle hover states
+
+The notebook should look like a physical object sitting in the middle of the screen.
+
+---
+
+25. RESPONSIVE PAGE CONTENT
+
+Do not allow long paragraphs to become unreadable.
+
+If necessary, adjust typography and spacing per breakpoint.
+
+Do NOT remove any of the provided message content.
+
+The entire message must remain accessible.
+
+If a paragraph does not comfortably fit on a page at a specific screen size, intelligently adjust the layout while preserving the intended page sequence and readability.
+
+Never hide text.
+
+Never truncate the message.
+
+---
+
+26. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Visible focus states
+- Good text contrast
+- Touch accessibility
+- Reduced-motion preference
+
+When "prefers-reduced-motion: reduce" is enabled:
+
+- Reduce page-turn animation intensity
+- Reduce particle movement
+- Reduce decorative animations
+- Preserve navigation
+- Preserve the emotional design
+
+---
+
+27. PERFORMANCE
+
+Target smooth animation.
+
+Aim for approximately:
+
+60 FPS
+
+Use GPU-friendly transforms where possible.
+
+Avoid unnecessary DOM updates.
+
+Keep particle effects lightweight.
+
+Do not let decorative effects interfere with Page Flip performance.
+
+Lazy-load heavy assets where appropriate.
+
+Do not block the initial page load with unnecessary resources.
+
+---
+
+28. ERROR HANDLING
+
+If the React Bits Pro component cannot be loaded:
+
+- Show the notebook rather than a blank screen.
+- Activate the CSS 3D fallback.
+- Keep all content accessible.
+- Preserve navigation.
+- Do not show technical errors to the user.
+
+Developer errors can be logged internally, but the birthday experience should remain clean.
+
+---
+
+29. CODE QUALITY
+
+Create clean, maintainable React components.
+
+Suggested architecture:
+
+App
+├── IntroGift
+├── GiftOpeningAnimation
+├── BirthdayBook
+│   ├── PageFlip
+│   ├── BookPage
+│   ├── PageNavigation
+│   └── PageIndicator
+├── MusicController
+└── FinalReveal
+
+Keep the birthday content in a structured data format rather than hard-coding large blocks throughout the UI.
+
+For example:
+
+pages = [
+  {
+    id: 1,
+    title: "...",
+    content: "...",
+    decoration: "..."
+  },
+  ...
+]
+
+This should make the pages easy to edit later.
+
+---
+
+30. SECURITY
+
+Never hard-code:
+
+- React Bits license key
+- API keys
+- Private credentials
+- Secrets
+
+Use:
+
+REACTBITS_LICENSE_KEY
+
+through the appropriate environment/configuration mechanism.
+
+Do not expose private environment variables unnecessarily to the browser.
+
+---
+
+31. IMPORTANT EMOTIONAL DESIGN RULE
+
+Do NOT make this look like an AI-generated birthday template.
+
+It must feel personal.
+
+The priority is:
+
+Her
+↓
+The words
+↓
+The emotion
+↓
+The physical book feeling
+↓
+The animation
+
+NOT:
+
+Animation
+↓
+Animation
+↓
+Animation
+↓
+Animation
+
+Every animation should have a purpose.
+
+Every page should feel like another chapter of the relationship.
+
+---
+
+32. COMPLETE USER JOURNEY
+
+The final experience must follow this exact flow:
+
+STEP 1
+
+User opens website.
+
+They see:
+
+A beautiful birthday gift.
+
+---
+
+STEP 2
+
+They see:
+
+“A little something for you…”
+
+and:
+
+“Tap the gift ❤️”
+
+---
+
+STEP 3
+
+They tap the gift.
+
+The gift opens.
+
+Warm light appears.
+
+Golden particles float upward.
+
+---
+
+STEP 4
+
+The gift disappears.
+
+A beautiful vintage notebook appears.
+
+---
+
+STEP 5
+
+Page 1 appears.
+
+The user reads:
+
+“Happy Birthday, My Forever, My Ammu Kutty ❤️”
+
+---
+
+STEP 6
+
+The user drags/swipes/taps.
+
+The React Bits Page Flip physically turns the page.
+
+---
+
+STEP 7
+
+They continue through all eight pages.
+
+Every page reveals another part of the love letter.
+
+---
+
+STEP 8
+
+The final page becomes the emotional climax.
+
+Display:
+
+Happy Birthday, My Ammu Kutty ❤️
+
+Then:
+
+“If forever exists, I want mine with you.”
+
+Then:
+
+“I love you more than words, more than time, and more than forever. ❤️♾️”
+
+---
+
+STEP 9
+
+Final reveal:
+
+“Our Story Has Only Just Begun…”
+
+“❤️ Forever & Always ❤️”
+
+---
+
+33. FINAL QUALITY CHECK
+
+Before declaring the project complete, verify all of the following:
+
+- React project builds successfully.
+- React Bits registry is configured.
+- "REACTBITS_LICENSE_KEY" is referenced securely.
+- Page Flip component installs correctly.
+- Page Flip component renders correctly.
+- Gift animation works.
+- Candle animation works.
+- Notebook appears smoothly.
+- Page dragging works.
+- Swipe works.
+- Previous/next controls work.
+- Keyboard arrows work.
+- Page indicator updates correctly.
+- All eight pages are present.
+- All provided text is included.
+- No text is truncated.
+- No text overflows.
+- Mobile layout works.
+- Desktop layout works.
+- Music control works.
+- Page-turn sound works if enabled.
+- Reduced-motion mode works.
+- Page Flip remains smooth.
+- Final birthday reveal works.
+- No technical errors are visible to the user.
+
+---
+
+34. FINAL CREATIVE DIRECTION
+
+The finished website should make Ammu Kutty feel like she has received something that was made specifically for her.
+
+It should not feel like:
+
+“A birthday webpage.”
+
+It should feel like:
+
+“Someone created an entire little world just for me.”
+
+The final emotional impression should be:
+
+A gift she opens.
+A book she discovers.
+A love letter she reads.
+A story she feels.
+A memory she keeps.
+
+End the experience with:
+
+Happy Birthday, My Ammu Kutty ❤️
+
+If forever exists, I want mine with you.
+
+I love you more than words, more than time, and more than forever. ❤️♾️
+
+Our Story Has Only Just Begun…
